@@ -9,11 +9,11 @@ A Go-based distributed payment system built around double-entry accounting, idem
 ![NATS](https://img.shields.io/badge/NATS-27AAE1?logo=natsdotio&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 
-> **Status:** In development. This is an educational project, not production-ready, and it has not been audited or assessed for PCI DSS compliance. The diagrams below describe the target design.
+> **Status:** Under active development. The diagrams below describe the target design. The platform has not yet undergone an external security audit or PCI DSS assessment.
 
 ## Overview
 
-A payment system has to preserve financial integrity when requests are duplicated, services fail, networks drop, or transactions compete for the same funds. This project explores how to design such a system in Go, with a focus on:
+A payment system has to preserve financial integrity when requests are duplicated, services fail, networks drop, or transactions compete for the same funds. This platform is designed to meet those conditions, with a focus on:
 
 - **Financial correctness:** balanced, auditable ledger operations.
 - **Transaction reliability:** idempotency, concurrency control, recovery.
