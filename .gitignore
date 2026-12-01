@@ -1,0 +1,925 @@
+# ============================================================
+# Dependencies
+# ============================================================
+
+node_modules/
+bower_components/
+vendor/
+vendor/bundle/
+
+# Python dependencies / environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Ruby
+.bundle/
+
+# PHP
+/vendor/
+
+# Dart / Flutter
+.dart_tool/
+.pub-cache/
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+
+
+# ============================================================
+# Build outputs / generated files
+# ============================================================
+
+dist/
+build/
+out/
+output/
+bin/
+target/
+obj/
+release/
+debug/
+
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.bin
+*.elf
+*.hex
+*.map
+*.pdb
+*.ilk
+*.class
+*.jar
+*.war
+*.ear
+
+# Native build systems
+.cmake/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+Makefile
+makefile
+.ninja/
+.ninja_deps
+.ninja_log
+
+# C/C++ package/build managers
+.conan/
+.vcpkg/
+.pixi/
+.pixi/*
+!.pixi/config.toml
+
+# Rust
+target/
+
+# Java / Kotlin / Gradle
+.gradle/
+.mvn/
+target/
+
+# .NET
+bin/
+obj/
+.vs/
+
+
+# ============================================================
+# JavaScript / TypeScript / Frontend
+# ============================================================
+
+# Frameworks
+.next/
+.nuxt/
+.svelte-kit/
+.angular/
+.angular/cache/
+.vite/
+.docusaurus/
+.astro/
+.remix/
+.vercel/
+.netlify/
+
+# Build / bundler caches
+.cache/
+.parcel-cache/
+.rpt2_cache/
+.eslintcache
+.stylelintcache
+.turbo/
+.nx/
+.storybook-out/
+
+# TypeScript
+*.tsbuildinfo
+
+# Test / coverage
+coverage/
+.nyc_output/
+*.lcov
+*.cover
+
+# Package manager caches
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/install-state.gz
+.yarn/build-state.yml
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+bun-debug.log*
+
+# NOTE:
+# Keep package manager lockfiles committed:
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+# bun.lockb
+
+
+# ============================================================
+# Python
+# ============================================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+*.pyd
+*.so
+
+.pytest_cache/
+.mypy_cache/
+.pyright/
+.ruff_cache/
+.tox/
+.nox/
+.hypothesis/
+
+*.egg
+*.egg-info/
+.eggs/
+
+pip-wheel-metadata/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+.pyre/
+.dmypy.json
+dmypy.json
+
+.ipynb_checkpoints/
+
+# Jupyter
+.jupyter/
+
+# Poetry
+poetry.lock
+
+# PDM
+.pdm-python
+.pdm-build/
+
+# Hatch
+.hatch/
+
+# Conda
+.conda/
+
+# UV
+.uv/
+
+
+# ============================================================
+# Go
+# ============================================================
+
+# Build
+bin/
+*.test
+*.out
+
+# Coverage
+coverage.out
+coverage.html
+coverage.txt
+
+# Go workspace
+go.work.sum
+
+# Go tools
+.golangci/
+.golangci-lint-cache/
+
+
+# ============================================================
+# Rust
+# ============================================================
+
+target/
+Cargo.lock
+
+
+# ============================================================
+# Java / Kotlin / Android
+# ============================================================
+
+.gradle/
+.idea/
+*.iml
+
+# Android
+local.properties
+.cxx/
+captures/
+.externalNativeBuild/
+
+*.apk
+*.aab
+*.aar
+
+# Android generated
+app/build/
+build/
+
+# Java
+*.class
+*.log
+
+# Maven
+target/
+
+# Gradle
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+
+
+# ============================================================
+# .NET / C#
+# ============================================================
+
+bin/
+obj/
+.vs/
+
+*.user
+*.userosscache
+*.suo
+*.userprefs
+*.rsuser
+
+*.nupkg
+*.snupkg
+packages/
+
+project.lock.json
+project.fragment.lock.json
+
+TestResults/
+*.trx
+
+.nuget/
+
+
+# ============================================================
+# C / C++ / Native
+# ============================================================
+
+# Build directories
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+
+# Compiled files
+*.o
+*.obj
+*.lo
+*.la
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+*.exe
+
+# Debug / symbols
+*.dSYM/
+*.pdb
+*.ilk
+*.idb
+
+# Generated dependency files
+*.d
+
+# Autotools
+autom4te.cache/
+aclocal.m4
+configure
+config.status
+config.log
+libtool
+
+# PlatformIO
+.pio/
+.vscode/.browse.c_cpp.db*
+.vscode/c_cpp_properties.json
+
+# Arduino
+*.hex
+*.eep
+*.map
+
+
+# ============================================================
+# Swift / Apple / Xcode
+# ============================================================
+
+DerivedData/
+.build/
+
+*.xcuserstate
+*.xcuserdata/
+*.xcworkspace/xcuserdata/
+
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# Swift Package Manager
+.swiftpm/
+Package.resolved
+
+# Xcode
+xcuserdata/
+*.xccheckout
+*.moved-aside
+
+# CocoaPods
+Pods/
+
+# Carthage
+Carthage/Build/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/
+fastlane/test_output/
+
+# Provisioning / signing
+*.mobileprovision
+*.p12
+*.cer
+*.keychain
+*.keychain-db
+
+
+# ============================================================
+# Flutter / Dart
+# ============================================================
+
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+
+# Generated
+**/generated_plugin_registrant.dart
+
+
+# ============================================================
+# React Native / Expo
+# ============================================================
+
+.expo/
+.expo-shared/
+.metro-health-check*
+ios/Pods/
+android/.gradle/
+android/local.properties
+
+
+# ============================================================
+# Ruby
+# ============================================================
+
+.bundle/
+vendor/bundle/
+*.gem
+.rbenv-gemsets/
+
+# Rails
+log/
+tmp/
+.byebug_history
+
+
+# ============================================================
+# PHP / Composer
+# ============================================================
+
+vendor/
+composer.phar
+
+
+# ============================================================
+# Elixir / Erlang
+# ============================================================
+
+_build/
+deps/
+.elixir_ls/
+erl_crash.dump
+*.ez
+
+
+# ============================================================
+# Haskell
+# ============================================================
+
+dist-newstyle/
+.stack-work/
+.cabal-sandbox/
+cabal.sandbox.config
+cabal.project.local
+
+
+# ============================================================
+# Terraform / Infrastructure as Code
+# ============================================================
+
+.terraform/
+.terraform.lock.hcl
+
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+.terraform.tfstate.lock.info
+
+
+# ============================================================
+# Serverless / Cloud
+# ============================================================
+
+.serverless/
+.aws-sam/
+.sam/
+.chalice/
+.cdk.out/
+cdk.out/
+.terraform/
+
+
+# ============================================================
+# Docker
+# ============================================================
+
+# Docker local overrides
+docker-compose.override.yml
+docker-compose.local.yml
+
+# Docker credentials
+.docker/
+
+# Docker volumes / local data
+docker-data/
+docker-volumes/
+
+# Docker build metadata
+*.dockerfile
+
+
+# ============================================================
+# Kubernetes
+# ============================================================
+
+*.secret.yaml
+*.secret.yml
+
+# Local kube config
+.kube/
+
+# Helm
+*.tgz
+
+
+# ============================================================
+# Environment variables / secrets
+# ============================================================
+
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+*.env.local
+
+# Credentials / certificates / keys
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*.jks
+*.keystore
+*.mobileprovision
+
+# SSH keys
+id_rsa
+id_rsa.pub
+id_dsa
+id_dsa.pub
+id_ecdsa
+id_ecdsa.pub
+id_ed25519
+id_ed25519.pub
+
+# Cloud credentials
+.aws/
+.azure/
+.gcloud/
+.gcp/
+.credentials/
+credentials.json
+
+# Service account credentials
+service-account*.json
+*-service-account*.json
+
+# Firebase
+firebase-debug.log
+.firebase/
+.firebaserc.local
+
+
+# ============================================================
+# Database / local data
+# ============================================================
+
+# SQLite
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+*.db-journal
+
+# Local database dumps
+*.dump
+*.sql.gz
+
+# Redis
+dump.rdb
+
+# MongoDB
+*.bson
+
+# Local application data
+data/
+local-data/
+storage/
+uploads/
+*.bak
+
+
+# ============================================================
+# IDEs / Editors
+# ============================================================
+
+.vscode/
+.idea/
+
+*.iml
+*.ipr
+*.iws
+
+*.sublime-project
+*.sublime-workspace
+
+.project
+.classpath
+.settings/
+.metadata/
+
+.history/
+
+*.swp
+*.swo
+*~
+
+# VS Code local configuration
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+
+# ============================================================
+# OS / Desktop
+# ============================================================
+
+.DS_Store
+.DS_Store?
+.AppleDouble
+.LSOverride
+
+Icon
+
+._*
+
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+
+Desktop.ini
+
+$RECYCLE.BIN/
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+
+# ============================================================
+# Logs
+# ============================================================
+
+*.log
+logs/
+log/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+bun-debug.log*
+
+*.trace
+*.stackdump
+
+
+# ============================================================
+# Temporary files
+# ============================================================
+
+tmp/
+temp/
+.tmp/
+.temp/
+
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.orig
+*.swp
+*.swo
+
+*.pid
+*.pid.lock
+
+
+# ============================================================
+# Test / QA
+# ============================================================
+
+test-results/
+playwright-report/
+blob-report/
+
+cypress/videos/
+cypress/screenshots/
+
+.nyc_output/
+coverage/
+
+
+# ============================================================
+# Monorepo / Workspace tooling
+# ============================================================
+
+.turbo/
+.nx/
+.pnpm-debug.log
+
+# Lerna
+.lerna/
+
+# Rush
+common/temp/
+common/autoinstallers/
+common/changes/
+
+# Bazel
+bazel-*/
+bazel-out/
+bazel-bin/
+bazel-testlogs/
+
+# Buck
+.buckd/
+buck-out/
+
+
+# ============================================================
+# AI / ML / Data Science
+# ============================================================
+
+# Model checkpoints / weights
+*.ckpt
+*.pth
+*.pt
+*.safetensors
+*.onnx
+*.gguf
+
+# ML experiment outputs
+wandb/
+mlruns/
+runs/
+checkpoints/
+
+# Hugging Face cache
+.cache/huggingface/
+.huggingface/
+
+# Large datasets
+datasets/
+data/
+*.parquet
+*.feather
+
+
+# ============================================================
+# Jupyter / notebooks
+# ============================================================
+
+.ipynb_checkpoints/
+
+
+# ============================================================
+# Unity
+# ============================================================
+
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+MemoryCaptures/
+Recordings/
+
+
+# ============================================================
+# Unreal Engine
+# ============================================================
+
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+
+
+# ============================================================
+# Game development
+# ============================================================
+
+*.pdb
+*.mdb
+*.opendb
+*.suo
+
+
+# ============================================================
+# Documentation / generated site output
+# ============================================================
+
+_site/
+public/build/
+docs/build/
+site/
+
+
+# ============================================================
+# Local development tools
+# ============================================================
+
+.direnv/
+.envrc
+
+.python-version
+.node-version
+.tool-versions
+
+# Local task runners
+.task/
+.just/
+
+
+# ============================================================
+# Package manager caches
+# ============================================================
+
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/install-state.gz
+
+# Bun
+.bun/
+
+
+# ============================================================
+# Certificates / signing / security
+# ============================================================
+
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+*.provisionprofile
+
+# JWT / auth dumps
+*.jwt
+*.token
+tokens.json
+secrets.json
+secret.json
+
+
+# ============================================================
+# Generated API / codegen
+# ============================================================
+
+generated/
+generated-code/
+codegen/
+openapi-generated/
+
+# GraphQL generated
+**/__generated__/
+
+
+# ============================================================
+# Miscellaneous generated files
+# ============================================================
+
+*.generated.*
+*.gen.*
+*.min.map
+
+*.orig
+*.rej
+
+# OS metadata
+.directory
+.Trash-*
+
+# Backup files
+*.save
+*.swp
+*.swo
