@@ -8,6 +8,7 @@ A Go-based distributed payment system built around double-entry accounting, idem
 ![gRPC](https://img.shields.io/badge/gRPC-244C5A?logo=google&logoColor=white)
 ![NATS](https://img.shields.io/badge/NATS-27AAE1?logo=natsdotio&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+/
 
 > **Status:** Under active development. The diagrams below describe the target design. The platform has not yet undergone an external security audit or PCI DSS assessment.
 
@@ -190,15 +191,15 @@ Financial data rules:
 
 ## Security Approach
 
-| Area                  | Approach                             |
-| --------------------- | ------------------------------------ |
-| Authentication        | JWT with refresh tokens              |
-| Authorization         | Role-based access control            |
-| Passwords             | Strong salted hashing                |
-| Service communication | Mutual TLS                           |
-| API protection        | Request validation and rate limiting |
-| Database              | Least-privilege roles                |
-| Webhooks              | Signature verification               |
+| Area                  | Approach                                  |
+| --------------------- | ----------------------------------------- |
+| Authentication        | JWT with refresh tokens                   |
+| Authorization         | Role-based access control                 |
+| Passwords             | Strong salted hashing                     |
+| Service communication | Mutual TLS                                |
+| API protection        | Request validation and rate limiting      |
+| Database              | Least-privilege roles                     |
+| Webhooks              | Signature verification                    |
 | Secrets               | Injected via environment, never committed |
 
 Logs must never contain credentials, tokens, or sensitive financial data.
@@ -209,17 +210,17 @@ Services emit distributed traces (OpenTelemetry, Jaeger), metrics (Prometheus, G
 
 ## Technology Stack
 
-| Category      | Technology                    |
-| ------------- | ----------------------------- |
-| Language      | Go                            |
-| Database      | PostgreSQL, sqlc, pgx         |
-| Cache         | Redis                         |
-| RPC           | gRPC, Protocol Buffers        |
-| Messaging     | NATS JetStream                |
-| Packaging     | Docker, Kubernetes, Helm      |
+| Category      | Technology                                 |
+| ------------- | ------------------------------------------ |
+| Language      | Go                                         |
+| Database      | PostgreSQL, sqlc, pgx                      |
+| Cache         | Redis                                      |
+| RPC           | gRPC, Protocol Buffers                     |
+| Messaging     | NATS JetStream                             |
+| Packaging     | Docker, Kubernetes, Helm                   |
 | Observability | OpenTelemetry, Prometheus, Grafana, Jaeger |
-| Testing       | Testcontainers, k6            |
-| CI            | GitHub Actions                |
+| Testing       | Testcontainers, k6                         |
+| CI            | GitHub Actions                             |
 
 ## Repository Layout
 
