@@ -1,0 +1,34 @@
+\section{Introduction}
+
+\subsection{Purpose}
+
+The Payment Infrastructure Platform moves money between accounts while
+preserving financial integrity under real-world failure conditions: duplicated
+requests, unavailable services, network partitions, and concurrent
+transactions competing for the same funds.
+
+\subsection{Goals}
+
+\begin{itemize}
+  \item \textbf{Financial correctness:} every operation produces balanced,
+        auditable ledger entries.
+  \item \textbf{Transaction reliability:} idempotent APIs, explicit
+        concurrency control, and well-defined recovery paths.
+  \item \textbf{Service isolation:} each service owns its data and its
+        business responsibility.
+  \item \textbf{Event-driven integration:} durable, asynchronous messaging
+        between services.
+  \item \textbf{Operability:} end-to-end tracing, metrics, and structured
+        logging.
+\end{itemize}
+
+\subsection{Scope}
+
+This document describes the target design. Implementation details such as
+exact schemas, API definitions, and configuration live alongside each service
+in the repository.
+
+\subsection{Status}
+
+The platform is under active development. It has not yet undergone an
+external security audit or PCI DSS assessment.

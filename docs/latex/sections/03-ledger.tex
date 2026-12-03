@@ -1,0 +1,47 @@
+\section{Double-Entry Ledger}
+
+\subsection{Principle}
+
+Every movement of money is recorded as a set of ledger entries whose amounts
+sum to zero. A transfer of 100 USD from account $A$ to account $B$ produces:
+
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Account} & \textbf{Type} & \textbf{Amount (minor units)} \\
+\midrule
+$A$ & Debit  & $-10\,000$ \\
+$B$ & Credit & $+10\,000$ \\
+\midrule
+    & \textbf{Sum} & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For every transaction $t$ with entries $E_t$:
+\[
+  \sum_{e \in E_t} \mathrm{amount}(e) = 0
+\]
+
+\subsection{Rules}
+
+\begin{itemize}
+  \item The ledger is append-only. Entries are never updated or deleted;
+        corrections are posted as new, reversing entries.
+  \item Amounts are stored as signed 64-bit integers in minor units
+        (for example, cents). Floating-point types are never used for money.
+  \item Every amount is paired with an ISO 4217 currency code. A transaction
+        never mixes currencies without an explicit conversion entry.
+  \item An account balance is derived from its entries. A cached balance
+        column may exist for performance, but it is updated in the same
+        database transaction as the entries it reflects.
+  \item Database constraints enforce critical invariants, such as
+        non-negative balances on accounts that do not allow overdraft.
+\end{itemize}
+
+\subsection{Concurrency}
+
+Two transfers debiting the same account must not both succeed if only one is
+funded. The Wallet Service posts entries inside a single PostgreSQL
+transaction and locks the affected account rows (\texttt{SELECT \dots{} FOR
+UPDATE}) in a deterministic order, by account ID, to avoid deadlocks.
