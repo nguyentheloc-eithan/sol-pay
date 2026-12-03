@@ -1,0 +1,83 @@
+\section{System Architecture}
+
+The platform is a set of independently deployable Go services. Services
+communicate synchronously over gRPC and asynchronously through NATS
+JetStream. Each service owns its persistence and is the only writer to its
+database.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  node distance=0.9cm and 1.1cm,
+  svc/.style={draw, rounded corners, fill=blue!6, minimum width=2.6cm,
+              minimum height=0.8cm, font=\small},
+  infra/.style={draw, rounded corners, fill=orange!10, minimum width=2.6cm,
+                minimum height=0.8cm, font=\small},
+  db/.style={draw, fill=green!8, minimum width=2.2cm, minimum height=0.7cm,
+             font=\small},
+  arrow/.style={-{Stealth[length=2mm]}, thick, black!70}
+]
+  \node[svc] (client) {Clients};
+  \node[svc, below=of client] (gateway) {API Gateway};
+  \node[svc, below=of gateway] (wallet) {Wallet Service};
+  \node[svc, left=of wallet] (auth) {Auth Service};
+  \node[svc, right=of wallet] (transfer) {Transfer Service};
+
+  \node[db, below=of auth] (authdb) {Auth DB};
+  \node[db, below=of wallet] (walletdb) {Wallet DB};
+  \node[db, below=of transfer] (transferdb) {Transfer DB};
+
+  \node[infra, right=of gateway, xshift=1.2cm] (redis) {Redis};
+  \node[infra, below=1.4cm of walletdb] (nats) {NATS JetStream};
+  \node[svc, below left=0.9cm and 0.2cm of nats] (notify) {Notification};
+  \node[svc, below right=0.9cm and 0.2cm of nats] (webhook) {Webhook};
+
+  \draw[arrow] (client) -- (gateway);
+  \draw[arrow] (gateway) -- (auth);
+  \draw[arrow] (gateway) -- (wallet);
+  \draw[arrow] (gateway) -- (transfer);
+  \draw[arrow] (gateway) -- (redis);
+  \draw[arrow] (transfer) -- (wallet);
+
+  \draw[arrow] (auth) -- (authdb);
+  \draw[arrow] (wallet) -- (walletdb);
+  \draw[arrow] (transfer) -- (transferdb);
+
+  \draw[arrow] (transferdb.south) |- (nats.east);
+  \draw[arrow] (walletdb) -- (nats);
+  \draw[arrow] (nats) -- (notify);
+  \draw[arrow] (nats) -- (webhook);
+\end{tikzpicture}
+\caption{High-level service architecture.}
+\end{figure}
+
+\subsection{Service Responsibilities}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Service} & \textbf{Responsibility} \\
+\midrule
+API Gateway          & External entry point, authentication check, rate
+                       limiting, request routing. \\
+Auth Service         & Identity, credential verification, access and refresh
+                       tokens. \\
+Wallet Service       & Wallets, accounts, balances, and ledger postings. \\
+Transfer Service     & Transfer orchestration, lifecycle state, and
+                       idempotency. \\
+Notification Service & Asynchronous delivery of user notifications. \\
+Webhook Service      & Signed delivery of events to external endpoints with
+                       retries. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Communication}
+
+\paragraph{Synchronous (gRPC).} Internal calls use gRPC with Protocol Buffers
+contracts stored in \texttt{contracts/proto}. Every call carries a deadline,
+and errors are returned as structured gRPC status codes.
+
+\paragraph{Asynchronous (NATS JetStream).} Domain events are published to
+durable JetStream streams. Delivery is at-least-once, so every consumer is
+idempotent.

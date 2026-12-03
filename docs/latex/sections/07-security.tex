@@ -1,0 +1,31 @@
+\section{Security}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Area} & \textbf{Approach} \\
+\midrule
+Authentication        & Short-lived JWT access tokens with rotating refresh
+                        tokens. \\
+Authorization         & Role-based access control, checked at the gateway and
+                        again in each service. \\
+Passwords             & Hashed with a memory-hard algorithm (Argon2id). \\
+Service communication & Mutual TLS between internal services. \\
+API protection        & Input validation, request size limits, and rate
+                        limiting backed by Redis. \\
+Database              & One role per service with least-privilege grants. \\
+Webhooks              & HMAC-SHA256 signatures with timestamps to prevent
+                        replay. \\
+Secrets               & Injected at runtime from the environment or a secret
+                        manager; never committed to the repository. \\
+Auditing              & Security and financial events written to an
+                        append-only audit log. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Logging Rules}
+
+Logs must never contain passwords, tokens, full card or bank numbers, or
+other sensitive personal data. Identifiers are logged instead of payloads
+where possible.

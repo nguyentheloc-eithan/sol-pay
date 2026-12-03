@@ -1,0 +1,44 @@
+\section{Event-Driven Messaging}
+
+\subsection{Transactional Outbox}
+
+Writing to the database and publishing to NATS are two separate systems, so
+doing both directly risks losing an event or publishing one for a change that
+was rolled back. The platform uses the transactional outbox pattern:
+
+\begin{enumerate}
+  \item The service writes its state change and an \texttt{outbox\_events}
+        row in the same database transaction.
+  \item A relay process reads unpublished rows, publishes them to JetStream,
+        and marks them as published.
+\end{enumerate}
+
+\subsection{Delivery Guarantees}
+
+\begin{itemize}
+  \item Delivery is at-least-once. Consumers deduplicate by event ID.
+  \item Consumers are durable, so they resume from their last acknowledged
+        position after a restart.
+  \item Failed messages are retried with backoff. After the maximum number of
+        attempts, they move to a dead-letter stream for inspection.
+\end{itemize}
+
+\subsection{Event Format}
+
+\begin{lstlisting}[caption={Example event envelope}]
+{
+  "id":          "evt_01J...",
+  "type":        "transfer.completed",
+  "version":     1,
+  "occurred_at": "2026-12-03T10:15:00Z",
+  "trace_id":    "4bf92f3577b34da6a3ce929d0e0e4736",
+  "data": {
+    "transfer_id": "trf_...",
+    "amount":      10000,
+    "currency":    "USD"
+  }
+}
+\end{lstlisting}
+
+Events are versioned. Breaking changes publish a new \texttt{version} while
+consumers of the previous version are migrated.

@@ -1,0 +1,29 @@
+\section{Observability}
+
+\subsection{Tracing}
+
+Services are instrumented with OpenTelemetry. Trace context propagates
+across gRPC calls and through NATS message headers, so a single transfer can
+be followed from the gateway to every consumer. Traces are exported to
+Jaeger.
+
+\subsection{Metrics}
+
+Prometheus scrapes each service. Grafana dashboards display:
+
+\begin{itemize}
+  \item Request rate, error rate, and latency per endpoint.
+  \item Transfer throughput and time spent in each lifecycle state.
+  \item JetStream consumer lag and dead-letter counts.
+  \item Database connection pool usage.
+\end{itemize}
+
+\subsection{Logging}
+
+Logs are structured JSON. Every line includes the service name, log level,
+timestamp, trace ID, and request or correlation ID.
+
+\subsection{Health Checks}
+
+Each service exposes liveness and readiness endpoints. Readiness fails when a
+required dependency, such as its database, is unavailable.

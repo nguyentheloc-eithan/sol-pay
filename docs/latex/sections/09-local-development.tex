@@ -1,0 +1,48 @@
+\section{Local Development}
+
+\subsection{Prerequisites}
+
+\begin{itemize}
+  \item Go (the version listed in \texttt{go.mod})
+  \item Docker with Docker Compose
+\end{itemize}
+
+\subsection{Infrastructure}
+
+\texttt{docker-compose.yml} at the repository root starts the shared
+dependencies:
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Service} & \textbf{Image} & \textbf{Ports} \\
+\midrule
+PostgreSQL & \texttt{postgres:17-alpine} & 5432 \\
+Redis      & \texttt{redis:8-alpine}     & 6379 \\
+NATS       & \texttt{nats:2.11-alpine}   & 4222 (client), 8222 (monitoring) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+NATS runs with JetStream enabled. PostgreSQL data is persisted in a named
+Docker volume.
+
+\begin{lstlisting}[language=bash,caption={Start and stop infrastructure}]
+docker compose up -d      # start in the background
+docker compose ps         # check status
+docker compose logs -f    # follow logs
+docker compose down       # stop
+docker compose down -v    # stop and delete data volumes
+\end{lstlisting}
+
+The credentials in \texttt{docker-compose.yml} are for local development
+only and must not be used in any shared or production environment.
+
+\subsection{Running Services}
+
+\begin{lstlisting}[language=bash,caption={Build, test, and run}]
+go mod tidy
+go build ./...
+go test ./...
+go run ./cmd/<service>
+\end{lstlisting}

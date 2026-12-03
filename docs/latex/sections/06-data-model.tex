@@ -1,0 +1,43 @@
+\section{Data Model}
+
+PostgreSQL is the transactional store. Each service owns its own database,
+and no service reads another service's tables directly. The model below is
+conceptual; the authoritative schemas are the migrations in each service.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+\textbf{Table} & \textbf{Owner} & \textbf{Key columns} \\
+\midrule
+\texttt{users}            & Auth     & \texttt{id}, \texttt{email},
+                                       \texttt{status}, \texttt{created\_at} \\
+\texttt{wallets}          & Wallet   & \texttt{id}, \texttt{user\_id},
+                                       \texttt{status} \\
+\texttt{accounts}         & Wallet   & \texttt{id}, \texttt{wallet\_id},
+                                       \texttt{currency}, \texttt{balance} \\
+\texttt{ledger\_entries}  & Wallet   & \texttt{id}, \texttt{transfer\_id},
+                                       \texttt{account\_id}, \texttt{amount},
+                                       \texttt{entry\_type} \\
+\texttt{transfers}        & Transfer & \texttt{id}, \texttt{status},
+                                       \texttt{amount}, \texttt{currency},
+                                       \texttt{created\_at} \\
+\texttt{idempotency\_keys}& Transfer & \texttt{key}, \texttt{client\_id},
+                                       \texttt{request\_hash},
+                                       \texttt{transfer\_id} \\
+\texttt{outbox\_events}   & Each     & \texttt{id}, \texttt{event\_type},
+                                       \texttt{payload}, \texttt{status} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Conventions}
+
+\begin{itemize}
+  \item Primary keys are UUIDs.
+  \item Monetary amounts are \texttt{BIGINT} minor units with a
+        \texttt{CHAR(3)} currency column.
+  \item Timestamps are \texttt{TIMESTAMPTZ} in UTC.
+  \item Queries are written in SQL and compiled to type-safe Go with
+        \texttt{sqlc}; connections use \texttt{pgx}.
+  \item Schema changes are applied through versioned migrations only.
+\end{itemize}

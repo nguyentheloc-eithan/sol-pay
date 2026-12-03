@@ -1,0 +1,95 @@
+\section{Transfers}
+
+\subsection{Lifecycle}
+
+A transfer is a state machine persisted by the Transfer Service.
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=0.6cm and 1.0cm,
+  st/.style={draw, rounded corners, fill=blue!6, minimum width=2.2cm,
+             minimum height=0.7cm, font=\small\ttfamily},
+  final/.style={st, fill=green!10},
+  bad/.style={st, fill=red!8},
+  arrow/.style={-{Stealth[length=2mm]}, thick, black!70}
+]
+  \node[st] (created) {CREATED};
+  \node[st, right=of created] (validating) {VALIDATING};
+  \node[st, right=of validating] (processing) {PROCESSING};
+  \node[final, right=of processing] (completed) {COMPLETED};
+  \node[bad, below=of validating] (rejected) {REJECTED};
+  \node[bad, below=of processing] (failed) {FAILED};
+  \node[st, below=of failed] (retrying) {RETRYING};
+
+  \draw[arrow] (created) -- (validating);
+  \draw[arrow] (validating) -- (processing);
+  \draw[arrow] (processing) -- (completed);
+  \draw[arrow] (validating) -- (rejected);
+  \draw[arrow] (processing) -- (failed);
+  \draw[arrow] (failed) -- (retrying);
+  \draw[arrow] (retrying.east) -- ++(0.8,0) |- (processing.east);
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{State} & \textbf{Meaning} \\
+\midrule
+\texttt{CREATED}    & Request accepted and persisted. \\
+\texttt{VALIDATING} & Accounts, currency, limits, and funds are checked. \\
+\texttt{REJECTED}   & Validation failed. Terminal; no money moved. \\
+\texttt{PROCESSING} & Ledger entries are being posted. \\
+\texttt{COMPLETED}  & Entries posted and event published. Terminal. \\
+\texttt{FAILED}     & A transient error interrupted processing. \\
+\texttt{RETRYING}   & Scheduled for another attempt with backoff. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Idempotency}
+
+Clients send an \texttt{Idempotency-Key} header with every transfer request.
+
+\begin{enumerate}
+  \item The Transfer Service looks up the key.
+  \item If the key is new, it creates the transfer and stores the key in the
+        same database transaction.
+  \item If the key exists with the same request body, it returns the stored
+        result without executing the transfer again.
+  \item If the key exists with a different request body, it returns
+        \texttt{409 Conflict}.
+\end{enumerate}
+
+Keys are scoped to the authenticated client and expire after a retention
+window.
+
+\begin{lstlisting}[caption={Example transfer request}]
+POST /v1/transfers
+Authorization: Bearer <access-token>
+Idempotency-Key: 6f1c2d0e-8a4b-4c55-9f0e-3b7a1d2e9c41
+Content-Type: application/json
+
+{
+  "from_account_id": "acc_A",
+  "to_account_id":   "acc_B",
+  "amount":          10000,
+  "currency":        "USD"
+}
+\end{lstlisting}
+
+\subsection{Saga Coordination}
+
+A transfer spans the Transfer and Wallet services, so it is coordinated as an
+orchestrated saga rather than a distributed database transaction.
+
+\begin{enumerate}
+  \item Validate the request.
+  \item Reserve funds on the source account.
+  \item Post ledger entries.
+  \item Publish the \texttt{transfer.completed} event through the outbox.
+\end{enumerate}
+
+If step 3 fails after step 2 succeeds, the compensating action releases the
+reservation. Each step and its compensation are idempotent, so the
+orchestrator can safely resume after a crash.
